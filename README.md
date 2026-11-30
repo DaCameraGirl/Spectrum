@@ -1,123 +1,121 @@
-<h1 align="center">🌈✨ SPECTRUM ✨🌈</h1>
+# Spectrum — Bring Color Back
 
-<h2 align="center"><strong>BRING COLOR BACK TO A WORLD OF GRAY.</strong></h2>
+**A gentle, Pride- and Juneteenth-themed browser game for the June Solstice
+Game Jam 2026.** Move a mote of light through a gray world, bloom dormant
+plants, and restore color to the canvas.
 
-<p align="center">
-  <strong>A luminous Pride + Juneteenth browser game for the June Solstice Game Jam 2026.</strong>
-</p>
+**Status:** Game-jam prototype; repository is public and not archived. The
+latest commit on `main` is dated 2026-06-08, and no open pull requests were
+found as of 2026-11-30.
 
-<p align="center">
-  <a href="https://dacameragirl.github.io/Spectrum/"><strong>🎮 PLAY SPECTRUM NOW</strong></a>
-</p>
+**Play:** [Open Spectrum on GitHub Pages](https://dacameragirl.github.io/Spectrum/).
+The page and its declared PWA assets returned HTTP 200 on 2026-11-30.
 
-<p align="center">
-  <img alt="HTML5" src="https://img.shields.io/badge/HTML5-100%25-E34F26?style=for-the-badge&logo=html5&logoColor=white">
-  <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-Vanilla-F7DF1E?style=for-the-badge&logo=javascript&logoColor=111111">
-  <img alt="Canvas" src="https://img.shields.io/badge/Canvas-HTML5-FF6F91?style=for-the-badge">
-  <img alt="Web Audio" src="https://img.shields.io/badge/Web%20Audio-Sound-8A2BE2?style=for-the-badge">
-  <img alt="GitHub Pages" src="https://img.shields.io/badge/GitHub%20Pages-Live-222222?style=for-the-badge&logo=githubpages&logoColor=white">
-  <img alt="No Dependencies" src="https://img.shields.io/badge/Dependencies-None-00C853?style=for-the-badge">
-</p>
+## Screenshot
 
----
+![Spectrum title screen](screenshots/spectrum-live-title-screen.png)
 
-## 🌞🌈 BIG VIBE
+Captured from the live GitHub Pages application on 2026-11-30 at 1365 × 900.
+This shows the title screen, not a gameplay session.
 
-**SPECTRUM** is a calm, glowing browser game about **color returning where it was muted**.
+## Features
 
-You play a tiny mote of light moving through a sleeping gray world. Everywhere you glide, color wakes up. Dormant buds bloom. The air brightens. The meter fills. When enough color returns, the whole world opens into a rainbow finale. 🏳️‍🌈✨🌞
+- Explore the full-screen HTML5 Canvas world using a mouse, touch input, WASD,
+  or the arrow keys.
+- Paint glowing color trails as the light moves; color remains painted for the
+  current play session.
+- Glide over dormant buds to bloom them, reveal color, and play a musical note.
+- Fill the on-screen color meter to trigger a rainbow finale; start another
+  session with the replay button.
+- Toggle sound using the on-screen music button or the `M` key.
+- Provides a web-app manifest, install icons, and a service worker that caches
+  the game files for offline use when supported by the browser.
 
-> **Soft movement. Permanent color. Blooming light. A world waking back up.**
+The game is intentionally calm and non-combat. It does not save gameplay
+progress between page reloads.
 
-## 🎮 PLAY
+## Technology and architecture
 
-<h2 align="center"><a href="https://dacameragirl.github.io/Spectrum/"><strong>👉 PLAY LIVE ON GITHUB PAGES 👈</strong></a></h2>
+Spectrum is a dependency-free static web app:
 
-You can also open `index.html` in any modern browser.
+- `index.html` contains the game markup, inline styles, Canvas rendering,
+  movement, bloom logic, meter, finale, and Web Audio behavior.
+- `manifest.webmanifest` and `icons/` provide install metadata and icons.
+- `sw.js` registers a service worker and caches the game shell and icons.
 
-**No install. No build. No dependencies. Just open and play.**
+There is no package manager, build step, backend, or application API.
 
-## 🕹️ CONTROLS
+## Requirements and installation
 
-| Action | Control |
-|---|---|
-| 🖱️ Move with pointer | Mouse / touch |
-| ⌨️ Move with keyboard | WASD / arrow keys |
-| 🌱 Bloom buds | Glide over gray buds |
-| 🌈 Trigger finale | Fill the color meter to **100%** |
-| 🎵 Toggle sound | **♪** or **M** |
+Use a modern browser with JavaScript and HTML Canvas enabled. Sound requires
+Web Audio support; offline/PWA features require service-worker support and a
+secure context such as HTTPS or localhost.
 
-## ✨ THEME
+For basic local play:
 
-<table>
-<tr>
-<td><strong>🌈 PRIDE</strong></td>
-<td>Visibility, softness, glow, self-expression, chosen color, and joy.</td>
-</tr>
-<tr>
-<td><strong>🖤❤️💚💛 JUNETEENTH</strong></td>
-<td>Liberation, memory, resilience, freedom, and becoming brighter after being muted.</td>
-</tr>
-<tr>
-<td><strong>🌞 JUNE SOLSTICE</strong></td>
-<td>Light at its longest, warmth spreading, a world waking up.</td>
-</tr>
-<tr>
-<td><strong>🌺 BLOOMING</strong></td>
-<td>Small acts of movement creating permanent change.</td>
-</tr>
-</table>
+```bash
+git clone https://github.com/DaCameraGirl/Spectrum.git
+cd Spectrum
+```
 
-The game is gentle on purpose: **no combat, no punishment, no pressure.** Just movement, color, sound, and a world becoming brighter because you touched it.
+Open `index.html` in a browser. To use the install/offline features, open the
+HTTPS GitHub Pages link and use the browser's install option. Opening the file
+directly may not enable service-worker or PWA functionality.
 
-## 🌺 WHAT HAPPENS IN GAME
+## Controls and usage
 
-1. 🩶 **The world starts gray and quiet.**
-2. ✨ **Your light leaves glowing rainbow trails.**
-3. 🌱 **Gray buds pulse and wait.**
-4. 🌼 **Touching a bud makes it bloom.**
-5. 🎶 **Each bloom plays a note.**
-6. 🌈 **The color meter climbs.**
-7. 🎆 **At 100%, the world erupts into a rainbow finale.**
+1. Select **Bring the light** to start a session and enable audio.
+2. Move the pointer, touch the screen, or use WASD/arrow keys to guide the
+   light and paint the world.
+3. Glide near dormant buds to bloom them and advance the color meter.
+4. Toggle sound with the music button or `M`; use **Color it again** after the
+   finale to reset the world.
 
-## 🧠 HOW IT WORKS
+## Screenshots and links
 
-- 🎨 **Persistent paint layer:** a hidden `paint` canvas stores every stroke.
-- 💡 **Light blending:** strokes use `globalCompositeOperation = 'lighter'` so color reads like glow.
-- 📊 **Fast coverage tracking:** the paint layer is downscaled to a tiny thumbnail and counted.
-- 🎵 **Generative bloom sound:** Web Audio plays pentatonic notes that rise toward the finale.
-- 🧩 **Single-file build:** the entire game lives inside one `index.html`.
+The screenshot above is a direct capture of the live title screen. The
+published page is configured through GitHub Pages from the `main` branch root.
+The page and referenced manifest, service worker, and icon assets were checked
+for successful HTTP responses on 2026-11-30. Offline operation and gameplay
+were not separately tested during this documentation review.
 
-## 🛠️ LANGUAGE / TECH BAR
+## Testing and verification
 
-<p align="center">
-  <strong>HTML5</strong> ▰▰▰▰▰▰▰▰▰▰ 100%<br>
-  <strong>Vanilla JavaScript</strong> ▰▰▰▰▰▰▰▰▱▱ Canvas + game logic<br>
-  <strong>CSS</strong> ▰▰▰▰▰▱▱▱▱▱ Inline visual styling<br>
-  <strong>Web Audio</strong> ▰▰▰▰▱▱▱▱▱▱ Bloom notes + sound toggle
-</p>
+No automated test suite, build script, or CI workflow is present. On
+2026-11-30, the inline game JavaScript and `sw.js` passed a Node syntax check.
+The live title screen was captured as shown above. These checks do not replace
+browser testing across devices or verification of offline behavior.
 
-## 📁 FILES
+## Security and privacy
 
-| File | Purpose |
-|---|---|
-| `index.html` | **The whole game** |
-| `README.md` | Project page |
-| `LICENSE` | All Rights Reserved license |
+The game does not request personal information, call an application backend,
+or store gameplay progress. Its service worker caches static game assets in
+the browser for offline use. The app does not intentionally send gameplay
+input to a remote service.
 
-## 🔒 LICENSE
+## Known limitations
 
-**Copyright (c) 2026 Angela Hudson. All Rights Reserved.**
+- Gameplay progress and painted color are held in memory and reset on reload
+  or when starting a new session.
+- Canvas-based play has not been accessibility-audited; keyboard controls are
+  available, but visual feedback is central to the game.
+- Browser/device compatibility, audio behavior, and offline operation have not
+  been comprehensively tested.
+- There is no published development roadmap; the implemented features above
+  should not be read as commitments to future work.
 
-Viewing this public repository does **not** grant permission to use, copy, modify, publish, distribute, sell, sublicense, or create derivative works from this software without prior written permission.
+## Deployment
 
-See [LICENSE](LICENSE) for the full terms.
+GitHub Pages is configured to publish the `main` branch from the repository
+root. The repository has no automated deployment workflow; updates to the
+published branch are served through the configured Pages source.
 
----
+## License and attribution
 
-<h2 align="center">Made by <strong>Angela Hudson</strong></h2>
+The [LICENSE](LICENSE) states that the software is proprietary and all rights
+reserved; it does not grant permission to use, modify, or redistribute it.
 
-<p align="center">
-  <strong>June Solstice Game Jam 2026 · Pride + Juneteenth Color Bloom Edition</strong><br>
-  🌈 🌞 🌺 🖤 ❤️ 💚 💛 ✨
-</p>
+The existing project README credits Angela Hudson, while the license names
+Angela Nelson as copyright holder. This attribution discrepancy remains
+unresolved and should be confirmed by the project owner. The existing license
+terms have not been changed.
